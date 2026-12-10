@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IKENYE FC &mdash; Admin Dashboard</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="icon" type="image/jpeg" href="/assets/ikenye-fc-logo.jpg">
+</head>
+<body class="admin-body">
+
+<header class="site-header">
+    <img class="crest crest-img" src="/assets/ikenye-fc-logo.jpg" alt="IKENYE FC club logo" width="72" height="72">
+    <div>
+        <h1>IKENYE FC</h1>
+        <p class="tagline">ADMIN DASHBOARD</p>
+    </div>
+</header>
+
+<div class="notice notice-warning hidden" id="fallback-banner">
+    You are signed in with the built-in placeholder password. To secure this dashboard, set the
+    <strong>ADMIN_PASSWORD</strong> environment variable in your Netlify project settings
+    (Site configuration &rarr; Environment variables) and redeploy.
+</div>
+
+<main id="dashboard-view" class="hidden">
+    <nav class="admin-nav" aria-label="Admin navigation">
+        <a href="/">View website</a>
+        <button type="button" class="btn btn-ghost" id="logout-btn">Log Out</button>
+    </nav>
+
+    <section class="stats-row">
+        <div class="stat-box"><span class="stat-num" id="stat-players">0</span><span class="stat-label">Players</span></div>
+        <div class="stat-box"><span class="stat-num" id="stat-coaches">0</span><span class="stat-label">Coaches</span></div>
+        <div class="stat-box"><span class="stat-num" id="stat-gallery">0</span><span class="stat-label">Photos</span></div>
+        <div class="stat-box"><span class="stat-num" id="stat-news">0</span><span class="stat-label">News</span></div>
+        <div class="stat-box"><span class="stat-num" id="stat-fixtures">0</span><span class="stat-label">Fixtures</span></div>
+        <div class="stat-box"><span class="stat-num" id="stat-chat">0</span><span class="stat-label">Chat Members</span></div>
+    </section>
+
+    <nav class="admin-tabs" aria-label="Dashboard sections">
+        <button type="button" class="admin-tab is-active" data-panel="players">Players</button>
+        <button type="button" class="admin-tab" data-panel="gallery">Gallery</button>
+        <button type="button" class="admin-tab" data-panel="news">News</button>
+        <button type="button" class="admin-tab" data-panel="fixtures">Fixtures</button>
+        <button type="button" class="admin-tab" data-panel="chat">Team Chat</button>
+    </nav>
+
+    <div class="admin-panel" id="panel-players">
+
+    <section class="admin-section" id="player-form-section">
+        <h2 id="player-form-title">Add Player</h2>
+        <form id="player-form" class="entity-form">
+            <input type="hidden" id="player-id">
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="player-name">Player name</label>
+                    <input type="text" id="player-name" required maxlength="100" placeholder="e.g. Kevin Otieno">
+                </div>
+                <div class="form-field">
+                    <label for="player-jersey">Jersey number</label>
+                    <input type="number" id="player-jersey" min="1" max="99" placeholder="1&ndash;99">
+                </div>
+                <div class="form-field">
+                    <label for="player-position">Position</label>
+                    <select id="player-position" required>
+                        <option value="Goalkeeper">Goalkeeper</option>
+                        <option value="Defender">Defender</option>
+                        <option value="Midfielder">Midfielder</option>
+                        <option value="Winger">Winger</option>
+                        <option value="Striker">Striker</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="player-photo">Player photo (JPG, PNG, WebP or GIF, up to 5&nbsp;MB)</label>
+                    <input type="file" id="player-photo" accept="image/*">
+                </div>
+            </div>
+            <div class="photo-preview-wrap">
+                <img id="photo-preview" class="photo-preview hidden" alt="Photo preview">
+            </div>
+            <p class="form-error hidden" id="player-error" role="alert"></p>
+            <p class="form-success hidden" id="player-success" role="status"></p>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-gold" id="player-save-btn">Save Player</button>
+                <button type="button" class="btn btn-ghost hidden" id="player-cancel-btn">Cancel Edit</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="admin-section">
+        <h2>Squad Players</h2>
+        <div class="admin-grid" id="admin-players" aria-busy="true"></div>
+    </section>
+
+    <section class="admin-section">
+        <h2>Technical Bench</h2>
+        <div class="bench-editors" id="bench-editors" aria-busy="true"></div>
+    </section>
+
+    </div>
+
+    <div class="admin-panel hidden" id="panel-gallery">
+        <section class="admin-section">
+            <h2 id="gallery-form-title">Upload Photo</h2>
+            <form id="gallery-form" class="entity-form">
+                <input type="hidden" id="gallery-id">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="gallery-photo">Photo (JPG, PNG, WebP or GIF, up to 5&nbsp;MB)</label>
+                        <input type="file" id="gallery-photo" accept="image/*" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="gallery-caption">Caption</label>
+                        <input type="text" id="gallery-caption" maxlength="300" placeholder="e.g. Pre-season training camp 2026">
+                    </div>
+                </div>
+                <div class="photo-preview-wrap">
+                    <img id="gallery-preview" class="photo-preview hidden" alt="Photo preview">
+                </div>
+                <p class="form-error hidden" id="gallery-error" role="alert"></p>
+                <p class="form-success hidden" id="gallery-success" role="status"></p>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-gold" id="gallery-save-btn">Save Photo</button>
+                    <button type="button" class="btn btn-ghost hidden" id="gallery-cancel-btn">Cancel Edit</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="admin-section">
+            <h2>Gallery Photos</h2>
+            <div class="admin-grid" id="admin-gallery" aria-busy="true"></div>
+        </section>
+    </div>
+
+    <div class="admin-panel hidden" id="panel-news">
+        <section class="admin-section" id="news-form-section">
+            <h2 id="news-form-title">Create News</h2>
+            <form id="news-form" class="entity-form">
+                <input type="hidden" id="news-id">
+                <div class="form-field">
+                    <label for="news-title">Headline</label>
+                    <input type="text" id="news-title" required maxlength="150" placeholder="e.g. IKENYE FC sign new striker">
+                </div>
+                <div class="form-field">
+                    <label for="news-body">Article</label>
+                    <textarea id="news-body" required rows="6" maxlength="10000" placeholder="Write the news article&hellip;"></textarea>
+                </div>
+                <div class="form-field form-field-check">
+                    <label><input type="checkbox" id="news-published"> Publish immediately (visible on the public website)</label>
+                </div>
+                <p class="form-error hidden" id="news-error" role="alert"></p>
+                <p class="form-success hidden" id="news-success" role="status"></p>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-gold" id="news-save-btn">Save News</button>
+                    <button type="button" class="btn btn-ghost hidden" id="news-cancel-btn">Cancel Edit</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="admin-section">
+            <h2>News Posts</h2>
+            <div class="admin-news-list" id="admin-news" aria-busy="true"></div>
+        </section>
+    </div>
+
+    <div class="admin-panel hidden" id="panel-fixtures">
+        <section class="admin-section" id="fixture-form-section">
+            <h2 id="fixture-form-title">Add Fixture</h2>
+            <form id="fixture-form" class="entity-form">
+                <input type="hidden" id="fixture-id">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="fixture-opponent">Opponent</label>
+                        <input type="text" id="fixture-opponent" required maxlength="100" placeholder="e.g. Nakuru Rangers">
+                    </div>
+                    <div class="form-field">
+                        <label for="fixture-date">Date</label>
+                        <input type="date" id="fixture-date" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="fixture-time">Kick-off time</label>
+                        <input type="time" id="fixture-time">
+                    </div>
+                    <div class="form-field">
+                        <label for="fixture-venue">Venue</label>
+                        <input type="text" id="fixture-venue" maxlength="150" placeholder="e.g. Ikonye Stadium, Home">
+                    </div>
+                    <div class="form-field">
+                        <label for="fixture-status">Match status</label>
+                        <select id="fixture-status">
+                            <option value="scheduled">Scheduled</option>
+                            <option value="live">Live</option>
+                            <option value="completed">Completed</option>
+                            <option value="postponed">Postponed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="fixture-score">Score (for completed matches)</label>
+                        <input type="text" id="fixture-score" maxlength="20" placeholder="e.g. 2 - 1">
+                    </div>
+                </div>
+                <p class="form-error hidden" id="fixture-error" role="alert"></p>
+                <p class="form-success hidden" id="fixture-success" role="status"></p>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-gold" id="fixture-save-btn">Save Fixture</button>
+                    <button type="button" class="btn btn-ghost hidden" id="fixture-cancel-btn">Cancel Edit</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="admin-section">
+            <h2>Fixtures</h2>
+            <div class="admin-fixture-list" id="admin-fixtures" aria-busy="true"></div>
+        </section>
+    </div>
+
+    <div class="admin-panel hidden" id="panel-chat">
+        <section class="admin-section">
+            <h2>Post Official Announcement</h2>
+            <form id="announce-form" class="entity-form">
+                <div class="form-field">
+                    <label for="announce-body">Announcement (posted in the Team Chat as IKENYE FC Admin)</label>
+                    <textarea id="announce-body" required rows="3" maxlength="1000" placeholder="e.g. Training moves to 4pm on Saturday&hellip;"></textarea>
+                </div>
+                <p class="form-error hidden" id="announce-error" role="alert"></p>
+                <p class="form-success hidden" id="announce-success" role="status"></p>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-gold" id="announce-save-btn">Post Announcement</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="admin-section">
+            <h2>Recent Messages</h2>
+            <p class="section-hint">Delete inappropriate messages from the Team Chat. Players can open the room at <a href="/chat">/chat</a>.</p>
+            <div class="admin-msg-list" id="admin-messages" aria-busy="true"></div>
+        </section>
+
+        <section class="admin-section">
+            <h2>Chat Users</h2>
+            <p class="section-hint">Manage the people allowed in the Team Chat. Coaches and admins can post official announcements inside the room.</p>
+            <div class="admin-users-list" id="admin-users" aria-busy="true"></div>
+        </section>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-brand">
+        <img class="crest crest-img crest-footer" src="/assets/ikenye-fc-logo.jpg" alt="IKENYE FC club logo" width="44" height="44">
+        <p>&copy; 2026 IKENYE FC. All Rights Reserved.</p>
+    </div>
+    <a class="admin-link" href="/">View public site</a>
+</footer>
+
+<script src="admin.js"></script>
+</body>
+</html>

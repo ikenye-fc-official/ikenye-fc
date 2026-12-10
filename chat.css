@@ -1,0 +1,399 @@
+/* ---------- IKENYE FC Team Chat ---------- */
+
+.hidden { display: none !important; }
+
+.form-error { margin-top: 0.9rem; color: #a13327; font-weight: 600; }
+
+.btn {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.4rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-gold { background: var(--gold); color: var(--pitch-deep); }
+.btn-gold:hover { background: var(--gold-deep); box-shadow: 0 6px 14px rgba(201, 154, 51, 0.4); }
+.btn-gold:disabled { opacity: 0.6; cursor: default; }
+
+.btn-ghost { background: transparent; color: var(--pitch); border: 1px solid var(--pitch); }
+.btn-ghost:hover { background: var(--pitch); color: var(--cream); }
+
+.chat-bar .btn-ghost { color: var(--cream); border-color: var(--line); }
+.chat-bar .btn-ghost:hover { background: var(--cream); color: var(--pitch); border-color: var(--cream); }
+
+.chat-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.chat-header {
+  padding-block: 1.25rem 1rem;
+}
+
+.chat-header h1 {
+  font-size: clamp(1.5rem, 4.5vw, 2.4rem);
+}
+
+.chat-main {
+  flex: 1;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 1.5rem clamp(0.75rem, 3vw, 2rem) 2.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Sign in / register ---------- */
+
+.chat-auth {
+  display: flex;
+  justify-content: center;
+  padding-top: 2rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--gold);
+  border-radius: 12px;
+  padding: 1.5rem 1.5rem 1.75rem;
+  box-shadow: 0 14px 30px rgba(12, 36, 25, 0.14);
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 0.6rem 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pitch);
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.auth-tab.is-active {
+  background: var(--pitch);
+  color: var(--cream);
+  border-color: var(--pitch);
+}
+
+.auth-form .form-field {
+  margin-bottom: 1rem;
+}
+
+.auth-form label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pitch);
+  margin-bottom: 0.35rem;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  border: 1px solid #c9c2b2;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.auth-form input:focus {
+  outline: 2px solid var(--gold);
+  border-color: var(--gold);
+}
+
+.auth-note {
+  margin-top: 1.1rem;
+  font-size: 0.8rem;
+  color: #6b746c;
+  text-align: center;
+}
+
+.btn-block { width: 100%; }
+
+/* ---------- Chat room ---------- */
+
+.chat-room {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.chat-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--pitch-deep);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--cream);
+}
+
+.chat-who {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.chat-who .who-role {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  background: var(--gold);
+  color: var(--pitch-deep);
+  vertical-align: middle;
+}
+
+.chat-bar .btn { padding: 0.35rem 0.8rem; font-size: 0.72rem; }
+
+/* ---------- Announcements composer ---------- */
+
+.announce-box {
+  margin-top: 0.9rem;
+  padding: 0.8rem 0.9rem;
+  background: rgba(232, 182, 76, 0.12);
+  border: 1px dashed var(--gold-deep);
+  border-radius: 10px;
+}
+
+.announce-box label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 0.45rem;
+}
+
+.announce-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: stretch;
+}
+
+.announce-row textarea {
+  flex: 1;
+  resize: vertical;
+  min-height: 2.6rem;
+  padding: 0.55rem 0.7rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  border: 1px solid #c9c2b2;
+  border-radius: 7px;
+}
+
+.announce-row .btn { align-self: stretch; }
+
+/* ---------- Messages ---------- */
+
+.chat-messages {
+  flex: 1;
+  min-height: 280px;
+  max-height: calc(100dvh - 320px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+  padding: 0.9rem;
+  background:
+    repeating-linear-gradient(135deg, rgba(232, 182, 76, 0.05) 0 2px, transparent 2px 18px),
+    linear-gradient(170deg, var(--pitch), var(--pitch-deep));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.msg {
+  max-width: 82%;
+  padding: 0.55rem 0.8rem 0.5rem;
+  border-radius: 12px;
+  background: rgba(244, 239, 230, 0.96);
+  color: var(--ink);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  position: relative;
+}
+
+.msg.self {
+  align-self: flex-end;
+  background: var(--cream);
+  border: 1px solid var(--gold);
+}
+
+.msg.other { align-self: flex-start; }
+
+.msg-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.6rem;
+}
+
+.msg-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--pitch);
+}
+
+.msg-role {
+  padding: 0.05rem 0.4rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  background: var(--grass);
+  color: var(--cream);
+}
+
+.msg-role.coach { background: #7a5b12; }
+.msg-role.admin { background: #a13327; }
+
+.msg-time {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #79806f;
+  letter-spacing: 0.04em;
+}
+
+.msg-body {
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  white-space: pre-line;
+}
+
+.msg.announcement {
+  max-width: 100%;
+  align-self: stretch;
+  background: linear-gradient(170deg, #fdf6e4, var(--cream));
+  border: 1px solid var(--gold);
+  border-left: 6px solid var(--gold);
+}
+
+.msg-announce-tag {
+  display: inline-block;
+  margin-bottom: 0.15rem;
+  padding: 0.12rem 0.55rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  background: var(--gold);
+  color: var(--pitch-deep);
+}
+
+.msg-delete {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: #a13327;
+  color: var(--cream);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.chat-day {
+  align-self: center;
+  padding: 0.15rem 0.8rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(12, 36, 25, 0.6);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  margin: 0.4rem 0;
+}
+
+/* ---------- Composer ---------- */
+
+.composer {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.composer input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  border: 1px solid #c9c2b2;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.composer input:focus {
+  outline: 2px solid var(--gold);
+  border-color: var(--gold);
+}
+
+.chat-error {
+  margin-top: 0.5rem;
+}
+
+.chat-room .btn {
+  padding: 0.55rem 1.2rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 640px) {
+  .chat-header { gap: 0.8rem; }
+  .chat-main { padding-inline: 0.6rem; }
+  .chat-messages { max-height: calc(100dvh - 300px); padding: 0.6rem; }
+  .msg { max-width: 92%; }
+  .composer { position: sticky; bottom: 0.4rem; }
+  .composer input { font-size: 16px; }
+  .announce-row { flex-direction: column; }
+  .announce-row .btn { width: 100%; }
+}

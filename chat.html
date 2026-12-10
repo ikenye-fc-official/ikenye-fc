@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IKENYE FC Team Chat &mdash; Players Discussion Room</title>
+    <meta name="description" content="IKENYE FC Team Chat — the players' discussion room for matches, training and team news.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chat.css">
+    <link rel="icon" type="image/jpeg" href="/assets/ikenye-fc-logo.jpg">
+</head>
+<body class="chat-body">
+
+<header class="site-header chat-header">
+    <img class="crest crest-img" src="/assets/ikenye-fc-logo.jpg" alt="IKENYE FC club logo" width="72" height="72">
+    <div>
+        <h1>IKENYE FC TEAM CHAT</h1>
+        <p class="tagline">PLAYERS DISCUSSION ROOM</p>
+    </div>
+</header>
+
+<main class="chat-main" id="chat-main">
+
+    <!-- Sign in / register -->
+    <section class="chat-auth" id="auth-view">
+        <div class="auth-card">
+            <div class="auth-tabs" role="tablist">
+                <button type="button" class="auth-tab is-active" id="tab-login" data-view="login">Sign In</button>
+                <button type="button" class="auth-tab" id="tab-register" data-view="register">Register</button>
+            </div>
+
+            <form id="login-form" class="auth-form">
+                <div class="form-field">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" autocomplete="username" required maxlength="30">
+                </div>
+                <div class="form-field">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" autocomplete="current-password" required>
+                </div>
+                <p class="form-error hidden" id="login-error" role="alert"></p>
+                <button type="submit" class="btn btn-gold btn-block">Enter Team Chat</button>
+            </form>
+
+            <form id="register-form" class="auth-form hidden">
+                <div class="form-field">
+                    <label for="reg-username">Username (letters, numbers, dots or underscores)</label>
+                    <input type="text" id="reg-username" autocomplete="username" required maxlength="30" placeholder="e.g. kevin10">
+                </div>
+                <div class="form-field">
+                    <label for="reg-display">Display name (shown beside your messages)</label>
+                    <input type="text" id="reg-display" required maxlength="60" placeholder="e.g. Kevin Otieno">
+                </div>
+                <div class="form-field">
+                    <label for="reg-password">Password (at least 8 characters)</label>
+                    <input type="password" id="reg-password" autocomplete="new-password" required minlength="8">
+                </div>
+                <p class="form-error hidden" id="register-error" role="alert"></p>
+                <button type="submit" class="btn btn-gold btn-block">Create Player Account</button>
+            </form>
+
+            <p class="auth-note">Registered players and coaches only. Accounts are managed by the club admin.</p>
+        </div>
+    </section>
+
+    <!-- Chat room -->
+    <section class="chat-room hidden" id="chat-view">
+        <div class="chat-bar">
+            <p class="chat-who" id="chat-who"></p>
+            <button type="button" class="btn btn-ghost" id="chat-logout">Log Out</button>
+        </div>
+
+        <div class="announce-box hidden" id="announce-box">
+            <label for="announce-input">Post an official announcement</label>
+            <div class="announce-row">
+                <textarea id="announce-input" rows="2" maxlength="1000" placeholder="Official message to the whole squad&hellip;"></textarea>
+                <button type="button" class="btn btn-gold" id="announce-send">Post</button>
+            </div>
+            <p class="form-error hidden" id="announce-error" role="alert"></p>
+        </div>
+
+        <div class="chat-messages" id="chat-messages" aria-live="polite" aria-busy="true"></div>
+
+        <form class="composer" id="chat-form">
+            <input type="text" id="chat-input" maxlength="1000" autocomplete="off"
+                   placeholder="Discuss matches, training, team news&hellip;" aria-label="Type a message">
+            <button type="submit" class="btn btn-gold" id="chat-send">Send</button>
+        </form>
+        <p class="form-error chat-error hidden" id="chat-error" role="alert"></p>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-brand">
+        <img class="crest crest-img crest-footer" src="/assets/ikenye-fc-logo.jpg" alt="IKENYE FC club logo" width="44" height="44">
+        <p>&copy; 2026 IKENYE FC. All Rights Reserved.</p>
+    </div>
+    <a class="admin-link" href="/">Back to website</a>
+</footer>
+
+<script src="chat.js"></script>
+</body>
+</html>
